@@ -766,6 +766,24 @@ body::after {
   color: #7e22ce;
 }
 
+.cl-cat-badge--gemini {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+}
+
+[data-theme="light"] .cl-cat-badge--gemini {
+  color: #1d4ed8;
+}
+
+.cl-cat-badge--creative {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="light"] .cl-cat-badge--creative {
+  color: #b45309;
+}
+
 .cl-card__duration {
   display: inline-flex;
   align-items: center;

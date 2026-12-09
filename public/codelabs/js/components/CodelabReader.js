@@ -299,11 +299,25 @@
 
     const websiteBaseUrl = 'https://maureenbarahona.foo';
     const shareTargetUrl = `${websiteBaseUrl}/codelabs/${encodeURIComponent(metadata.id)}`;
-    const defaultHashtags = ['GoogleCloud', 'CloudRun', 'Antigravity', 'AI', 'MauDev'];
+    const tagToHashtag = (/** @type {string} */ raw) =>
+      String(raw || '')
+        .split(/[^a-zA-Z0-9]+/)
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join('');
+    const derivedHashtags = Array.from(
+      new Set([
+        ...metadata.tags.slice(0, 3).map(tagToHashtag),
+        ...metadata.categories.slice(0, 2).map(tagToHashtag),
+        'MauDev',
+      ].filter(Boolean))
+    ).slice(0, 5);
+    const defaultHashtags =
+      derivedHashtags.length > 1 ? derivedHashtags : ['GoogleCloud', 'AI', 'MauDev'];
     const defaultSharePost =
       `🎉 ¡Acabo de finalizar con éxito el codelab interactivo "${metadata.title}" de ${metadata.authors}! 🚀\n\n` +
-      `Completé los ${steps.length} pasos prácticos (${formatMinutesLabel(metadata.totalDurationMinutes)}) construyendo y desplegando de extremo a extremo. 💻☁️\n\n` +
-      `Te invito a realizar este taller paso a paso aquí 👇\n` +
+      `Completé los ${steps.length} pasos prácticos (${formatMinutesLabel(metadata.totalDurationMinutes)}) de práctica guiada paso a paso. 💻✨\n\n` +
+      `Te invito a realizar este taller aquí 👇\n` +
       `${shareTargetUrl}\n\n` +
       defaultHashtags.map((tag) => `#${tag}`).join(' ');
 
@@ -514,9 +528,10 @@
         : `${rawPost}\n\n${shareTargetUrl}`;
 
       // For X (Twitter), pass concise joyful text + `url=` parameter so X renders the clickable website card cleanly
+      const xHashtagsStr = defaultHashtags.slice(0, 4).map((tag) => `#${tag}`).join(' ');
       const xShortText =
         `🎉 ¡Acabo de finalizar el codelab "${metadata.title}" de ${metadata.authors}! 🚀 ` +
-        `Te invito a realizarlo paso a paso 👇 #GoogleCloud #CloudRun #Antigravity #MauDev`;
+        `Te invito a realizarlo paso a paso 👇 ${xHashtagsStr}`;
       const xCustomText = rawPost.replace(shareTargetUrl, '').trim() || xShortText;
       const xIntentText = xCustomText.length <= 240 ? xCustomText : xShortText;
 
