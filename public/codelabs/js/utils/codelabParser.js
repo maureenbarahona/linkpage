@@ -480,7 +480,7 @@
   /**
    * Parses a complete CLaaT-formatted Markdown string into metadata and interactive steps.
    * @param {string} markdownSource
-   * @param {{ fallbackId?: string, featured?: boolean }} [options]
+   * @param {{ fallbackId?: string, featured?: boolean, isNew?: boolean }} [options]
    */
   function parseCodelabMarkdown(markdownSource, options = {}) {
     const normalized = String(markdownSource || '').replace(/\r\n/g, '\n');
@@ -649,6 +649,7 @@
       totalDurationSeconds,
       totalDurationMinutes,
       featured: Boolean(options.featured),
+      isNew: Boolean(options.isNew || rawMeta.new === 'true' || rawMeta.isnew === 'true'),
     };
 
     return { metadata, steps };

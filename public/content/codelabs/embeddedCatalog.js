@@ -1,7 +1,7 @@
 // Auto-synced offline/file:// fallback catalog from public/content/codelabs/*.md
 window.__MAUDEV_CODELABS_FALLBACK__ = {
   manifest: [
-    { file: "estudio-efectos-nano-banana.md", featured: true },
+    { file: "estudio-efectos-nano-banana.md", featured: true, isNew: true },
     { file: "nutriapp-antigravity-stitch-cloudrun.md", featured: true }
   ],
   files: {
