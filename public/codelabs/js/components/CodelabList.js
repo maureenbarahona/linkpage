@@ -347,7 +347,7 @@
         const href = escapeHtml(getCodelabHref(metadata.id));
 
         const card = document.createElement('article');
-        card.className = `cl-card${metadata.featured ? ' cl-card--featured' : ''}`;
+        card.className = `cl-card${metadata.featured ? ' cl-card--featured' : ''}${metadata.isNew ? ' cl-card--new' : ''}`;
 
         const categoriesHtml = metadata.categories
           .map(
@@ -394,7 +394,19 @@
           }
         }
 
+        const newRibbonHtml = metadata.isNew
+          ? `
+          <div class="cl-card__new-ribbon" aria-label="Novedad: taller nuevo">
+            <span class="cl-card__new-ribbon-band">
+              <span class="cl-card__new-dot" aria-hidden="true"></span>
+              <span>Nuevo</span>
+            </span>
+          </div>
+          `
+          : '';
+
         card.innerHTML = `
+          ${newRibbonHtml}
           <div class="cl-card__top">
             <div class="cl-card__categories">${categoriesHtml}</div>
             <div class="cl-card__duration" title="Duración total estimada">

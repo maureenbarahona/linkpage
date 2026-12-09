@@ -1,6 +1,11 @@
 {
   "codelabs": [
     {
+      "file": "estudio-efectos-nano-banana.md",
+      "featured": true,
+      "isNew": true
+    },
+    {
       "file": "nutriapp-antigravity-stitch-cloudrun.md",
       "featured": true
     }

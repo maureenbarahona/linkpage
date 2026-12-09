@@ -480,7 +480,7 @@
   /**
    * Parses a complete CLaaT-formatted Markdown string into metadata and interactive steps.
    * @param {string} markdownSource
-   * @param {{ fallbackId?: string, featured?: boolean }} [options]
+   * @param {{ fallbackId?: string, featured?: boolean, isNew?: boolean }} [options]
    */
   function parseCodelabMarkdown(markdownSource, options = {}) {
     const normalized = String(markdownSource || '').replace(/\r\n/g, '\n');
@@ -628,6 +628,14 @@
     const id = rawMeta.id || options.fallbackId || slugify(title || 'codelab');
     const byline = introLines.join(' ').replace(/^\*+|\*+$/g, '').trim();
 
+    const rawFeedbackLink =
+      rawMeta['feedback link'] ||
+      rawMeta.feedback_link ||
+      rawMeta.feedbacklink ||
+      'https://github.com/maureenbarahona';
+    const mdFeedbackMatch = rawFeedbackLink.match(/^\[[^\]]*\]\((https?:\/\/[^)\s]+)\)$/i);
+    const feedbackLink = mdFeedbackMatch ? mdFeedbackMatch[1] : rawFeedbackLink;
+
     const metadata = {
       id,
       title: title || id,
@@ -637,14 +645,11 @@
       tags: splitCsv(rawMeta.tags),
       status: rawMeta.status || 'Published',
       authors: rawMeta.authors || 'Maureen Barahona',
-      feedbackLink:
-        rawMeta['feedback link'] ||
-        rawMeta.feedback_link ||
-        rawMeta.feedbacklink ||
-        'https://github.com/maureenbarahona',
+      feedbackLink,
       totalDurationSeconds,
       totalDurationMinutes,
       featured: Boolean(options.featured),
+      isNew: Boolean(options.isNew || rawMeta.new === 'true' || rawMeta.isnew === 'true'),
     };
 
     return { metadata, steps };

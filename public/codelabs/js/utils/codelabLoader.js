@@ -8,19 +8,24 @@
   let catalogCache = null;
 
   /**
-   * @param {string | { file: string, featured?: boolean }} entry
+   * @param {string | { file: string, featured?: boolean, isNew?: boolean, new?: boolean }} entry
    */
   function normalizeManifestEntry(entry) {
     if (typeof entry === 'string') {
       const clean = entry.trim();
       const file = clean.endsWith('.md') ? clean : `${clean}.md`;
       const slug = file.replace(/\.md$/i, '');
-      return { file, slug, featured: false };
+      return { file, slug, featured: false, isNew: false };
     }
     const cleanFile = String(entry.file || '').trim();
     const file = cleanFile.endsWith('.md') ? cleanFile : `${cleanFile}.md`;
     const slug = file.replace(/\.md$/i, '');
-    return { file, slug, featured: Boolean(entry.featured) };
+    return {
+      file,
+      slug,
+      featured: Boolean(entry.featured),
+      isNew: Boolean(entry.isNew || entry.new),
+    };
   }
 
   /**
@@ -29,7 +34,7 @@
    * to `window.__MAUDEV_CODELABS_FALLBACK__` when opened locally via `file://`.
    *
    * @param {string} slug
-   * @param {{ featured?: boolean }} [opts]
+   * @param {{ featured?: boolean, isNew?: boolean }} [opts]
    */
   async function loadCodelabBySlug(slug, opts = {}) {
     const cleanSlug = String(slug || '').replace(/\.md$/i, '').trim();
@@ -41,6 +46,9 @@
     if (cached) {
       if (opts.featured) {
         cached.metadata.featured = true;
+      }
+      if (opts.isNew) {
+        cached.metadata.isNew = true;
       }
       return cached;
     }
@@ -82,6 +90,7 @@
     const parsed = ns.parser.parseCodelabMarkdown(markdownText, {
       fallbackId: cleanSlug,
       featured: opts.featured,
+      isNew: opts.isNew,
     });
 
     codelabCache.set(cleanSlug, parsed);
@@ -124,7 +133,9 @@
 
     const entries = rawList.map(normalizeManifestEntry).filter((e) => Boolean(e.slug));
     const results = await Promise.all(
-      entries.map((entry) => loadCodelabBySlug(entry.slug, { featured: entry.featured }))
+      entries.map((entry) =>
+        loadCodelabBySlug(entry.slug, { featured: entry.featured, isNew: entry.isNew })
+      )
     );
 
     catalogCache = results.filter(

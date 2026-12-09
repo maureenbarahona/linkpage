@@ -25,7 +25,11 @@
     typescript: 'TypeScript',
     js: 'JavaScript',
     javascript: 'JavaScript',
+    py: 'Python',
+    python: 'Python',
     json: 'JSON',
+    svg: 'SVG · XML',
+    xml: 'XML',
     dockerfile: 'Dockerfile',
     nginx: 'Nginx Config',
     yaml: 'YAML',
@@ -48,7 +52,7 @@
 
     if (isDiagram) {
       return escapeHtml(code).replace(
-        /(\+[-+]+\+|[-=]{2,}&gt;|&lt;[-=]{2,}|[├└│─]+|\b(?:Google Stitch|Antigravity IDE|GitHub|Google Cloud Build|Cloud Build|Artifact Registry|Google Cloud Run|Stitch MCP|Developer Plugin|UI NutriApp|Docker)\b)/g,
+        /(\+[-+]+\+|[-=]{2,}&gt;|&lt;[-=]{2,}|[├└│─]+|\b(?:Google Stitch|Antigravity IDE|GitHub|Google Cloud Build|Cloud Build|Artifact Registry|Google Cloud Run|Stitch MCP|Developer Plugin|UI NutriApp|Docker|Google AI Studio|Google GenAI SDK|Nano Banana FX Studio|Nano Banana 3|Gemini REST API v1beta|Gemini API|SynthID|C2PA|Navegador Local)\b)/g,
         (match) => {
           if (/^[A-Z]/.test(match)) {
             return `<span class="tok-entity">${match}</span>`;
@@ -77,6 +81,15 @@
     } else if (lang === 'dockerfile') {
       tokenRegex =
         /(?<comment>^\s*#[^\n]*)|(?<keyword>^\s*(?:FROM|AS|WORKDIR|COPY|RUN|EXPOSE|CMD|ENTRYPOINT|ENV|ARG)\b)|(?<flag>\s--[A-Za-z0-9_-]+(?:=[^\s]+)?)|(?<string>"(?:\\.|[^"\\])*")/gim;
+    } else if (lang === 'python' || lang === 'py') {
+      tokenRegex =
+        /(?<comment>#[^\n]*)|(?<string>f?"""[\s\S]*?"""|f?'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*')|(?<keyword>\b(?:import|from|as|def|return|class|if|elif|else|for|in|while|with|try|except|finally|raise|pass|break|continue|and|or|not|is|lambda|async|await|True|False|None)\b)|(?<type>\b(?:list|dict|str|int|float|bool|bytes|Path|Image|Client)\b)|(?<number>\b\d+(?:\.\d+)?\b)/g;
+    } else if (lang === 'html' || lang === 'xml' || lang === 'svg') {
+      tokenRegex =
+        /(?<comment><!--[\s\S]*?-->)|(?<string>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?<keyword><\/?[A-Za-z][A-Za-z0-9:-]*|\/?>)/g;
+    } else if (lang === 'css') {
+      tokenRegex =
+        /(?<comment>\/\*[\s\S]*?\*\/)|(?<string>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(?<variable>--[A-Za-z0-9_-]+)|(?<keyword>@[A-Za-z-]+)|(?<key>[A-Za-z-]+(?=\s*:))|(?<number>-?\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|s|ms|deg)?\b|#[0-9A-Fa-f]{3,8}\b)/g;
     } else if (lang === 'nginx') {
       tokenRegex =
         /(?<comment>#[^\n]*)|(?<string>"(?:\\.|[^"\\])*")|(?<keyword>\b(?:server|listen|server_name|root|index|gzip|gzip_types|location|try_files|expires|add_header)\b)|(?<variable>\$[A-Za-z_][A-Za-z0-9_]*)|(?<number>\b\d+[A-Za-z]*\b)/g;

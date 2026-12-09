@@ -709,6 +709,84 @@ body::after {
   background: linear-gradient(90deg, var(--cl-cobalt), var(--cl-autumn-copper), var(--cl-teal));
 }
 
+.cl-card--new.cl-card--featured::before {
+  right: 84px;
+}
+
+.cl-card--new .cl-card__top {
+  padding-right: 58px;
+}
+
+/* Optimized GPU-composited "Nuevo" corner ribbon */
+.cl-card__new-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-top-right-radius: 17px;
+  pointer-events: none;
+  z-index: 3;
+  contain: layout paint;
+}
+
+.cl-card__new-ribbon-band {
+  position: absolute;
+  top: 19px;
+  right: -31px;
+  width: 124px;
+  padding: 5px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--cl-font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2b4cff 0%, #d96b38 58%, #f59e0b 100%);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.32);
+  transform: rotate(45deg) translateZ(0);
+  overflow: hidden;
+}
+
+.cl-card__new-ribbon-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  will-change: transform;
+  animation: cl-new-ribbon-sheen 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.cl-card__new-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+  animation: cl-pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes cl-new-ribbon-sheen {
+  0%, 45% {
+    transform: translate3d(-180%, 0, 0) skewX(-24deg);
+  }
+  75%, 100% {
+    transform: translate3d(320%, 0, 0) skewX(-24deg);
+  }
+}
+
 .cl-card:hover {
   transform: translateY(-4px);
   border-color: var(--cl-border-strong);
@@ -764,6 +842,24 @@ body::after {
 
 [data-theme="light"] .cl-cat-badge--web {
   color: #7e22ce;
+}
+
+.cl-cat-badge--gemini {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+}
+
+[data-theme="light"] .cl-cat-badge--gemini {
+  color: #1d4ed8;
+}
+
+.cl-cat-badge--creative {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="light"] .cl-cat-badge--creative {
+  color: #b45309;
 }
 
 .cl-card__duration {
@@ -2262,7 +2358,12 @@ body::after {
   }
 
   body::after,
-  .cl-reader-article {
+  .cl-reader-article,
+  .cl-card__new-ribbon-band::after,
+  .cl-card__new-dot,
+  .cl-card__shimmer-runner,
+  .cl-live-dot,
+  .cl-card__progress-fill--google {
     animation: none !important;
   }
 
